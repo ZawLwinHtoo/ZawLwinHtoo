@@ -1,6 +1,6 @@
 <picture>
-  <source media="(max-width: 600px)" srcset="assets/profile-banner-mobile.svg?v=3ccdc8a35db7">
-  <img src="assets/profile-banner.svg?v=8971b7b9c7b5" alt="Zaw Lwin Htoo. Enjoy bugs!!!" width="100%">
+  <source media="(max-width: 600px)" srcset="assets/profile-banner-mobile.svg?v=d37001697da8">
+  <img src="assets/profile-banner.svg?v=3fa78fbe0033" alt="Zaw Lwin Htoo. Enjoy bugs!!!" width="100%">
 </picture>
 
 <p align="center">

@@ -33,19 +33,32 @@
 <path d="M700 233h368M884 61v344" stroke="#374132" stroke-dasharray="4 8" />
 <path d="M600 315h78v-82h48M1041 233h84v-83h45" fill="none" stroke="#46513e" stroke-width="2" />
 <path class="traffic" d="M600 315h78v-82h48" fill="none" stroke="#c9ff59" stroke-width="3" pathLength="100" stroke-dasharray="8 92" />
-<text x="1020" y="352" fill="#a5afa0" font-family="Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="400">BUGS / 001</text></g>
+<text x="1020" y="352" fill="#a5afa0" font-family="Consolas, 'Liberation Mono', monospace" font-size="15" font-weight="400">ENJOY BUGS!!</text></g>
 <path d="M44 391h1112" stroke="#374132" />
-<text x="44" y="429" fill="#f4f4e8" font-family="Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="400">CODE. BREAK. LEARN. REPEAT.</text>
+<text x="44" y="429" fill="#f4f4e8" font-family="Consolas, 'Liberation Mono', monospace" font-size="20" font-weight="400">CREATE. EXPLORE. KEEP GOING.</text>
 <text x="964" y="429" fill="#a5afa0" font-family="Consolas, 'Liberation Mono', monospace" font-size="17" font-weight="400">@ZawLwinHtoo</text>
-<g id="circuit-beetle" transform="translate(884 245) scale(0.95)">
-<g fill="none" stroke="#c9ff59" stroke-width="5" stroke-linecap="square" stroke-linejoin="round">
-<path d="M-44-20-85-44h-24m65 55h-54l-14 20m71 13-36 30v25M44-20l41-24h24M44 11h54l14 20M41 44l36 30v25" />
-<path d="M-21-85-43-113v-16M21-85l22-28v-16" />
-</g>
-<g fill="#c9ff59"><circle cx="-43" cy="-134" r="6" /><circle cx="43" cy="-134" r="6" />
-<path d="M-39-62a39 32 0 0 1 78 0v24h-78z" />
-<path d="M-4-29C-75-48-77 70-4 91ZM4-29C75-48 77 70 4 91Z" />
-</g>
-<g fill="#131613"><rect class="eye" x="-21" y="-68" width="10" height="10" rx="2" /><rect class="eye" x="11" y="-68" width="10" height="10" rx="2" /></g>
-<path d="M-40-2h18v22h-16m78-22H22v22h16M-29 46h12m34 0h12" fill="none" stroke="#131613" stroke-width="4" />
-</g><text x="44" y="206.5" fill="#f4f4e8" font-family="'Arial Black', 'Segoe UI', Arial, sans-serif" font-size="105" font-weight="900" data-bio-line="true">Enjoy</text><text x="44" y="317.8" fill="#c9ff59" font-family="'Arial Black', 'Segoe UI', Arial, sans-serif" font-size="105" font-weight="900" data-bio-line="true">bugs!!!</text></svg>
+<g id="bio-illustration" data-theme="semantic" data-subject="Enjoy bugs!!" transform="translate(884 245) scale(0.95)"><defs><clipPath id="bio-ai-clip"><circle r="139" /></clipPath></defs><g clip-path="url(#bio-ai-clip)"><g><g transform="translate(-130 -130) scale(3.2)"><g>
+  <g>
+    <ellipse cx="36.4596" cy="21.9147" rx="11.0195" ry="11.0971" fill="#3f3f3f" />
+    <ellipse cx="36.4865" cy="40.6831" rx="16.5287" ry="17.9871" fill="#d22f27" />
+  </g>
+  <g>
+    <path fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.9837,21.7274c0,3.3082,4.2257,5.9138,5.4833,6.6049" />
+    <path fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.1235,38.2566c0,.7364,3.9538,2.0393,5.8345,2.6284" />
+    <path fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.9837,57.6974c0-2.8776,3.1948-4.69,4.8488-5.438" />
+    <path fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M49.126,28.53s4.8614-3.8891,4.8614-6.806" />
+    <path fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M53.005,40.1373a8.4318,8.4318,0,0,0,4.8715-1.8807" />
+    <path fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M48.6433,52.8712c1.2575.1133,4.5656.7251,5.3473,3.8519" />
+    <path fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M29.6784,9.0842c.759,3.0135,2.0958,3.6932,2.6623,3.8405" />
+    <path fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M42.32,12.9732s2.6586-2.3334,1.9939-3.889" />
+    <ellipse cx="36.4865" cy="40.6831" rx="16.5287" ry="17.9871" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
+    <line x1="36.4865" x2="36.4865" y1="23.6682" y2="57.6979" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
+    <circle cx="26.8192" cy="35.2801" r="2" />
+    <circle cx="46.2647" cy="35.2801" r="2" />
+    <circle cx="42.3756" cy="41.1138" r="2" />
+    <circle cx="46.2647" cy="46.9474" r="2" />
+    <circle cx="30.7082" cy="41.1138" r="2" />
+    <circle cx="26.8192" cy="46.9474" r="2" />
+    <path fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M26.46,21.7237a10.004,10.004,0,0,1,20,0" />
+  </g>
+</g></g></g></g></g><text x="44" y="206.5" fill="#f4f4e8" font-family="'Arial Black', 'Segoe UI', Arial, sans-serif" font-size="105" font-weight="900" data-bio-line="true">Enjoy</text><text x="44" y="317.8" fill="#c9ff59" font-family="'Arial Black', 'Segoe UI', Arial, sans-serif" font-size="105" font-weight="900" data-bio-line="true">bugs!!!</text></svg>
