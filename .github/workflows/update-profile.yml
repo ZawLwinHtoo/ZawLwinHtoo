@@ -37,6 +37,7 @@ jobs:
         run: python tools/prepare_profile.py
       - name: Install free CPU inference engine only for a changed bio
         if: steps.profile.outputs.needs_art == 'true'
+        continue-on-error: true
         run: >-
           python -m pip install --only-binary=:all: llama-cpp-python==0.3.36
           --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu

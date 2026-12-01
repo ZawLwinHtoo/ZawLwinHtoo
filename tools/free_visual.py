@@ -94,8 +94,20 @@ def catalog():
 
 
 def emoji_entry(emoji):
-    normalized = str(emoji).replace('\ufe0f', '').strip()
-    return next((entry for entry in catalog() if entry['emoji'].replace('\ufe0f', '') == normalized), None)
+    normalized = str(emoji or '').replace('\ufe0f', '').strip()
+    if not normalized:
+        return None
+    entries = catalog()
+    for candidate in (normalized, re.sub(r'[\U0001f3fb-\U0001f3ff]', '', normalized)):
+        match = next((entry for entry in entries if entry['emoji'].replace('\ufe0f', '') == candidate), None)
+        if match is not None:
+            return match
+    # Recover when a small model outputs multiple emojis or mixes emoji with text.
+    for entry in sorted(entries, key=lambda item: len(item['emoji'].replace('\ufe0f', '')), reverse=True):
+        token = entry['emoji'].replace('\ufe0f', '')
+        if token and not token.isascii() and token in normalized:
+            return entry
+    return None
 
 
 def icon_geometry(entry):
@@ -115,33 +127,131 @@ def icon_geometry(entry):
     return sanitize(ET.tostring(root, encoding='unicode'), palette_only=False)
 
 
+def safe_icon_geometry(entry):
+    if entry is None:
+        return None
+    try:
+        return icon_geometry(entry)
+    except (VisualUnavailable, ET.ParseError, OSError, ValueError):
+        return None
+
+
+def compose_drawing(main_entry, accent_entry=None):
+    main_svg = safe_icon_geometry(main_entry)
+    if main_svg is None:
+        return None
+    drawing = f'<g transform="translate(-130 -130) scale(3.2)">{main_svg}</g>'
+    if accent_entry and accent_entry['hexcode'] != main_entry['hexcode']:
+        accent_svg = safe_icon_geometry(accent_entry)
+        if accent_svg is not None:
+            drawing += ('<g transform="translate(30 30)"><circle cx="35" cy="35" r="39" fill="#f4f4e8"/>'
+                        f'<g transform="scale(.97)">{accent_svg}</g></g>')
+    return '<g>' + drawing + '</g>'
+
+
+def extract_json_object(content):
+    cleaned = re.sub(r'^```(?:json)?\s*|\s*```$', '', str(content).strip())
+    try:
+        data = json.loads(cleaned)
+    except json.JSONDecodeError:
+        match = re.search(r'\{.*\}', cleaned, flags=re.S)
+        if not match:
+            raise
+        data = json.loads(match.group(0))
+    if not isinstance(data, dict):
+        raise ValueError('expected_json_object')
+    return data
+
+
+def _fallback_drawing():
+    fallback = ('<g><circle cx="0" cy="0" r="90" fill="#293925" stroke="#c9ff59" stroke-width="5"/>'
+                '<path d="M0-54 14-14 54 0 14 14 0 54-14 14-54 0-14-14Z" fill="#c9ff59"/></g>')
+    return sanitize(fallback, palette_only=False)
+
+
+def _search_tokens(*texts):
+    tokens = []
+    for text in texts:
+        for word in re.findall(r'[a-z0-9]+', str(text or '').lower()):
+            if len(word) < 2:
+                continue
+            tokens.append(word)
+            for suffix in ('ies', 'es', 's', 'ing', 'ed'):
+                if word.endswith(suffix) and len(word) - len(suffix) >= 3:
+                    stem = word[:-len(suffix)] + ('y' if suffix == 'ies' else '')
+                    tokens.append(stem)
+    return list(dict.fromkeys(tokens))
+
+
+def keyword_visual(bio, *hints):
+    """Select an OpenMoji icon via annotation/tag matching when LLM output is unusable."""
+    subject = ' '.join(str(bio).split())[:80] or 'profile'
+    try:
+        entries = catalog()
+    except (OSError, ValueError):
+        return subject, _fallback_drawing()
+    tokens = _search_tokens(bio, *hints)
+    scored = []
+    for entry in entries:
+        if entry.get('skintone'):
+            continue
+        annotation = entry.get('annotation', '').lower()
+        ann_words = set(re.findall(r'[a-z0-9]+', annotation))
+        tag_words = set(re.findall(r'[a-z0-9]+', f"{entry.get('tags', '')} {entry.get('openmoji_tags', '')}".lower()))
+        score = sum((4 if tok == annotation else 3 if tok in ann_words else 1 if tok in tag_words else 0)
+                    for tok in tokens)
+        if score > 0:
+            scored.append((score, -len(annotation), entry))
+    scored.sort(key=lambda item: (item[0], item[1]), reverse=True)
+    accent = emoji_entry('✨') or emoji_entry('💡')
+    candidates = [entry for _, _, entry in scored[:15]]
+    for default_emoji in ('✨', '💻', '🌱'):
+        if (entry := emoji_entry(default_emoji)) is not None:
+            candidates.append(entry)
+    for entry in candidates:
+        drawing = compose_drawing(entry, accent)
+        if drawing is not None:
+            print(f'Matched bio {bio!r} via OpenMoji keywords: artwork={entry["annotation"]}', flush=True)
+            return subject, drawing
+    return subject, _fallback_drawing()
+
+
 def generate_visual(bio):
-    model = load_model()
+    try:
+        model = load_model()
+    except Exception as error:
+        print(f'Local model unavailable ({error}); falling back to OpenMoji keyword match', flush=True)
+        return keyword_visual(bio)
     messages = [{'role': 'system', 'content': SYSTEM},
                 {'role': 'user', 'content': json.dumps({'bio': bio}, ensure_ascii=False)}]
+    hints = []
     for attempt in range(2):
-        result = model.create_chat_completion(messages=messages, temperature=.1,
-            max_tokens=150, seed=42 + attempt, response_format={'type': 'json_object'})
-        content = result['choices'][0]['message']['content']
         try:
-            data = json.loads(re.sub(r'^```(?:json)?\s*|\s*```$', '', content.strip()))
+            result = model.create_chat_completion(messages=messages, temperature=.1,
+                max_tokens=150, seed=42 + attempt, response_format={'type': 'json_object'})
+            content = result['choices'][0]['message']['content']
+        except Exception as error:
+            print(f'Illustration attempt {attempt+1} failed during inference: {error}', flush=True)
+            break
+        try:
+            data = extract_json_object(content)
+            hints.extend(str(data.get(field, '')) for field in ('subject', 'emoji', 'accent'))
             main = emoji_entry(data['emoji'])
             accent = emoji_entry(data.get('accent', ''))
             if main is None:
                 raise VisualUnavailable('unrecognized_emoji')
-            drawing = f'<g transform="translate(-130 -130) scale(3.2)">{icon_geometry(main)}</g>'
-            if accent and accent['hexcode'] != main['hexcode']:
-                drawing += ('<g transform="translate(30 30)"><circle cx="35" cy="35" r="39" fill="#f4f4e8"/>'
-                            f'<g transform="scale(.97)">{icon_geometry(accent)}</g></g>')
-            drawing = '<g>' + drawing + '</g>'
-            subject = ' '.join(str(data['subject']).split())[:80]
+            drawing = compose_drawing(main, accent)
+            if drawing is None:
+                raise VisualUnavailable('unsupported_icon_markup')
+            subject = ' '.join(str(data['subject']).split())[:80] or ' '.join(str(bio).split())[:80]
             print(f'Interpreted bio {bio!r}: {subject}; artwork={main["annotation"]}', flush=True)
             return subject, drawing
         except (KeyError, ValueError, TypeError, ET.ParseError, VisualUnavailable) as error:
             print(f'Illustration attempt {attempt+1} needs correction: {error}', flush=True)
             messages += [{'role': 'assistant', 'content': content}, {'role': 'user', 'content':
                 'Return valid JSON with subject, emoji, and accent. Choose one well-known Unicode emoji in each field.'}]
-    raise VisualUnavailable('local_model_output_invalid')
+    print('Local model output did not yield a valid OpenMoji; falling back to keyword match', flush=True)
+    return keyword_visual(bio, *hints)
 
 
 def cached_visual(bio, cache_file=None):

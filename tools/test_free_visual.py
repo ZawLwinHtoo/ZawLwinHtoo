@@ -30,6 +30,42 @@ class FreeVisualTests(unittest.TestCase):
                 self.assertEqual(free.cached_visual('apple'), visual)
                 self.assertIsNone(free.cached_visual('Enjoy learning'))
 
+    def test_emoji_entry_recovers_from_multiple_emojis_and_skintones(self):
+        sample_catalog = [
+            {'emoji': '🐛', 'hexcode': '1F41B', 'annotation': 'bug', 'tags': 'insect', 'openmoji_tags': '', 'skintone': ''},
+            {'emoji': '👋', 'hexcode': '1F44B', 'annotation': 'waving hand', 'tags': 'wave', 'openmoji_tags': '', 'skintone': ''},
+            {'emoji': '✨', 'hexcode': '2728', 'annotation': 'sparkles', 'tags': 'magic', 'openmoji_tags': '', 'skintone': ''},
+        ]
+        with patch.object(free, 'catalog', return_value=sample_catalog):
+            self.assertEqual(free.emoji_entry('🐛🐞')['hexcode'], '1F41B')
+            self.assertEqual(free.emoji_entry('👋🏽')['hexcode'], '1F44B')
+
+    def test_generate_visual_falls_back_when_model_fails_or_outputs_invalid_json(self):
+        sample_catalog = [
+            {'emoji': '🐛', 'hexcode': '1F41B', 'annotation': 'bug', 'tags': 'animal, insect', 'openmoji_tags': '', 'skintone': ''},
+            {'emoji': '✨', 'hexcode': '2728', 'annotation': 'sparkles', 'tags': 'magic', 'openmoji_tags': '', 'skintone': ''},
+        ]
+        class BrokenModel:
+            def create_chat_completion(self, **_kwargs):
+                return {'choices': [{'message': {'content': '{"subject": "bugs", "emoji": "bug"}'}}]}
+
+        with patch.object(free, 'catalog', return_value=sample_catalog), \
+             patch.object(free, 'icon_geometry', return_value='<g><circle cx="36" cy="36" r="10" fill="#c9ff59"/></g>'):
+            with patch.object(free, 'load_model', return_value=BrokenModel()):
+                subject, drawing = free.generate_visual('Enjoy bugs!!!')
+                self.assertIn('Enjoy bugs', subject)
+                ET.fromstring(drawing)
+            with patch.object(free, 'load_model', side_effect=ImportError('no llama_cpp')):
+                subject, drawing = free.generate_visual('Enjoy bugs!!!')
+                self.assertIn('Enjoy bugs', subject)
+                ET.fromstring(drawing)
+
+    def test_keyword_visual_returns_safe_svg_when_catalog_is_unreachable(self):
+        with patch.object(free, 'catalog', side_effect=OSError('network down')):
+            subject, drawing = free.keyword_visual('Enjoy bugs!!!')
+            self.assertEqual(subject, 'Enjoy bugs!!!')
+            ET.fromstring(drawing)
+
 
 if __name__ == '__main__':
     unittest.main()
