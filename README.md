@@ -11,11 +11,11 @@
 
 ## Selected builds
 
-Three at a time. All 14 public projects. A new slide every six seconds.
+Three at a time. All 15 public projects. A new slide every six seconds.
 
 <picture>
-  <source media="(max-width: 600px)" srcset="assets/build-carousel-mobile.svg?v=b38b97afffab">
-  <img src="assets/build-carousel.svg?v=b1d4a7dc9003" alt="Animated project showcase. Three cards slide to the next projects every six seconds. Repository links are below." width="100%">
+  <source media="(max-width: 600px)" srcset="assets/build-carousel-mobile.svg?v=e0e6fb1f8989">
+  <img src="assets/build-carousel.svg?v=55e46f92d028" alt="Animated project showcase. Three cards slide to the next projects every six seconds. Repository links are below." width="100%">
 </picture>
 
 <details>
@@ -34,6 +34,8 @@ Three at a time. All 14 public projects. A new slide every six seconds.
 <p><a href="https://github.com/ZawLwinHtoo/conveyor_edge_ai"><b>conveyor edge ai</b></a> — Explore the code and project files.</p>
 
 <p><a href="https://github.com/ZawLwinHtoo/distributed-whiteboard"><b>distributed whiteboard</b></a> — Explore the code and project files.</p>
+
+<p><a href="https://github.com/ZawLwinHtoo/my-portfolio"><b>my portfolio</b></a> — Explore the code and project files.</p>
 
 <p><a href="https://github.com/ZawLwinHtoo/NASA_Space_APP_Challenge"><b>NASA Space APP Challenge</b></a> — Explore the code and project files.</p>
 
