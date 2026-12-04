@@ -11,11 +11,11 @@
 
 ## Selected builds
 
-Three at a time. All 15 public projects. A new slide every six seconds.
+Three at a time. All 16 public projects. A new slide every six seconds.
 
 <picture>
-  <source media="(max-width: 600px)" srcset="assets/build-carousel-mobile.svg?v=e0e6fb1f8989">
-  <img src="assets/build-carousel.svg?v=55e46f92d028" alt="Animated project showcase. Three cards slide to the next projects every six seconds. Repository links are below." width="100%">
+  <source media="(max-width: 600px)" srcset="assets/build-carousel-mobile.svg?v=b68c3f2becf1">
+  <img src="assets/build-carousel.svg?v=e5c41e9e438f" alt="Animated project showcase. Three cards slide to the next projects every six seconds. Repository links are below." width="100%">
 </picture>
 
 <details>
@@ -48,6 +48,8 @@ Three at a time. All 15 public projects. A new slide every six seconds.
 <p><a href="https://github.com/ZawLwinHtoo/SEM2-Web-Pj-"><b>SEM2 Web Pj</b></a> — Explore the code and project files.</p>
 
 <p><a href="https://github.com/ZawLwinHtoo/Sem7_CPP_Project"><b>Sem7 CPP Project</b></a> — Explore the code and project files.</p>
+
+<p><a href="https://github.com/ZawLwinHtoo/skills"><b>skills</b></a> — Skills for Real Engineers. Straight from my .agents directory.</p>
 
 <p><a href="https://github.com/ZawLwinHtoo/swot"><b>swot</b></a> — Identify email addresses or domains names that belong to colleges or universities. Help automate the process of approving or rejecting academic discounts.</p>
 
